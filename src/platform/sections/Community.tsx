@@ -37,7 +37,7 @@ function CommunityIntro() {
       </div>
       <h2 id="community-title" className="relative z-10 mt-6 select-none">
         <span
-          className="display px block whitespace-nowrap pl-[4vw] text-[23vw] lg:text-[17vw]"
+          className="display px block whitespace-nowrap pl-[4vw] text-[20.5vw] lg:text-[17vw]"
           style={{ ["--sx" as string]: "-26vw" }}
         >
           Find your
@@ -70,7 +70,7 @@ function CommunityIntro() {
       </div>
 
       <p className="relative z-10 -mt-[6vw] text-right" aria-hidden="true">
-        <span className="display px serif-accent inline-block whitespace-nowrap pr-[4vw] text-[23vw] lg:text-[17vw]" style={{ ["--sx" as string]: "22vw" }}>
+        <span className="display px serif-accent inline-block whitespace-nowrap pr-[4vw] text-[20.5vw] lg:text-[17vw]" style={{ ["--sx" as string]: "22vw" }}>
           people.
         </span>
       </p>

@@ -275,15 +275,26 @@ function Notices() {
 }
 
 export function Utilities() {
+  const reduced = usePrefersReducedMotion();
+  // The HEADER is the scene, not the section. Registering the section made its
+  // progress span the whole ~500vh of five stacked blocks, so --p was still
+  // ~0.002 when the headline was on screen and the letters never rose out of
+  // their start pose — they looked sliced in half. The header is short, so its
+  // "enter" progress actually tracks what the reader is looking at.
+  const ref = useScrollProgress<HTMLDivElement>("enter", undefined, !reduced);
   return (
-    <section id="utilities" aria-labelledby="utilities-title" className="relative overflow-clip bg-ivory pb-24 pt-28 outline-none lg:pt-40">
+    <section
+      id="utilities"
+      aria-labelledby="utilities-title"
+      className="scene relative overflow-clip bg-ivory pb-24 pt-28 outline-none lg:pt-40"
+    >
       <div className="mx-auto max-w-[1680px] px-5 sm:px-6 lg:px-10">
-        <div className="grid gap-6 lg:grid-cols-12">
+        <div className="scene grid gap-6 lg:grid-cols-12" ref={ref}>
           <p className="eyebrow text-stone lg:col-span-3">
             <span className="numeral text-ink" style={{ ["--ns" as string]: "0.02" }}>(06)</span> Campus utilities
             <span className="rule mt-3 block h-px w-10 bg-ink/30" />
           </p>
-          <h2 id="utilities-title" className="display text-[17vw] lg:col-span-9 lg:text-[10vw]" data-reveal-group>
+          <h2 id="utilities-title" className="display text-[15.5vw] lg:col-span-9 lg:text-[10vw]" data-reveal-group>
             <span className="line-mask"><span><ScrubText start={0.04} turn={5}>More happens</ScrubText></span></span>
             <span className="line-mask">
               <span><span className="serif-accent"><ScrubText start={0.14} turn={-6}>{"\u00a0here."}</ScrubText></span></span>

@@ -159,9 +159,16 @@
 
 /* ───────────────────────── Scroll-linked helpers ─────────────────────────
    The shared engine (motion/scroll.ts) writes a single --p (0..1) per scene;
-   everything else is pure CSS. --p falls back to 0.5 = neutral / revealed, so
-   nothing can stay hidden if the engine never runs. --k scales parallax
-   distances down on small screens.                                          */
+   everything else is pure CSS. --k scales parallax distances down on small
+   screens.
+
+   .scene is what publishes --p: declaring it gives the subtree a neutral 0.5
+   even if the engine never runs. Everything below depends on --p being DEFINED,
+   and an undefined custom property does NOT degrade gracefully — it makes the
+   whole calc() invalid, and an invalid transform/opacity is dropped outright.
+   So a piece of choreography whose element sits outside every .scene is frozen
+   at its start pose rather than merely un-animated. Every element that reads
+   --p must have a .scene (or an engine ref) at or above it.                   */
 :root {
   --k: 1;
 }
@@ -340,6 +347,18 @@
 }
 .xfade[data-axis="x"] .xfade-layer[data-state="after"] .xfade-cam {
   transform: translate3d(9%, 0, 0) scale(1.16);
+}
+
+/* Hero: the phone advances toward the viewer as the page scrolls. The element
+   also carries .rm-static, whose reduced-motion rule cancels `transform` — that
+   rule has to out-specify this one, hence the media query below. */
+[data-advance] {
+  transform-origin: 50% 62%;
+}
+@media (min-width: 1024px) {
+  [data-advance] {
+    transform-origin: 50% 55%;
+  }
 }
 
 /* Carousel shots slide in from their own edge, the way the Community tiles do.

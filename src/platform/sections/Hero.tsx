@@ -10,19 +10,29 @@ import { startTour } from "../motion/tour";
 import { IMG, ROUTES } from "../data";
 
 /**
- * Layer drift linked to the hero's exit progress (--p: 0 → 1 as it scrolls away).
- * Every layer gets its own speed, so headline, phone and photographs separate
- * in depth. Distances shrink on small screens through --k.
+ * The phone advances toward the lens. On a real perspective the only way to make
+ * something "come at you" is to grow it, and scaling alone looks like a zoom of a
+ * flat picture — so it grows, rises slightly, and turns a few degrees to meet the
+ * viewer, while it also moves *down* the screen slower than the page scrolls
+ * (the `--py` compensation) so it reads as suspended in front of the content
+ * rather than pasted onto it.
+ *
+ * Kept short of the edges. On a phone the device is already the tallest thing in
+ * the hero, so it grows less (1.15x) and does not travel down at all — measured:
+ * at 1.22x plus a 4vh drop its bottom edge reached 912px on an 844px screen and
+ * was clipped by the section. On desktop there is room for the wider move.
  */
-const drift = (y: string, x = "0px"): CSSProperties => ({
-  transform: `translate3d(calc(var(--p) * ${x} * var(--k)), calc(var(--p) * ${y} * var(--k)), 0)`,
-});
-
-/** The phone also turns slightly away from the viewer as it leaves. */
-const phoneExit: CSSProperties = {
+const phoneAdvance: CSSProperties = {
   transform:
-    "perspective(1500px) translate3d(0, calc(var(--p) * -110px * var(--k)), 0) rotateY(calc(var(--p) * -16deg)) rotateX(calc(var(--p) * 9deg))",
+    "perspective(1200px) translate3d(calc(var(--p) * 1.5vw * var(--k)), 0, 0) rotateY(calc(var(--p) * 5deg)) rotateX(calc(var(--p) * -2.5deg)) scale(calc(1 + var(--p) * 0.12))",
 };
+
+
+/** What is behind the phone retreats as it advances — that gap is the depth cue. */
+const recede = (n: number): CSSProperties => ({
+  transform: `translate3d(0, calc(var(--p) * -${n}vh * var(--k)), 0) scale(calc(1 - var(--p) * 0.07))`,
+  opacity: "calc(1 - var(--p) * 0.25)",
+});
 
 /** Camera move shared by the hero photographs: slow tilt + push-in while scrolling. */
 const SHOT = { pan: [0, 14] as [number, number], zoom: [1.15, 1.26] as [number, number] };
@@ -37,7 +47,7 @@ export function Hero() {
       id="top"
       ref={ref}
       aria-labelledby="hero-title"
-      className="scene relative isolate overflow-clip bg-ivory pt-14 lg:h-[100svh] lg:min-h-[720px]"
+      className="scene relative isolate overflow-clip bg-ivory pt-14 lg:h-[100svh] lg:min-h-[720px] max-lg:min-h-[112svh]"
       style={{ ["--p" as string]: 0 }}
     >
       {/* meta row */}
@@ -52,24 +62,25 @@ export function Hero() {
 
       {/* ── Headline: painted immediately, each line travels on its own track ── */}
       <h1 id="hero-title" className="relative mx-auto max-w-[1680px] px-5 pt-6 sm:px-6 lg:px-10 lg:pt-[4vh]">
-        <span className="display rm-static block will-change-transform text-[22vw] lg:text-[clamp(5rem,12.6vw,15.5rem)]" style={drift("0px", "-18vw")}>
+        <span className="display rm-static block will-change-transform text-[22vw] lg:text-[clamp(5rem,12.6vw,15.5rem)]" style={recede(6)}>
           Your <br className="lg:hidden" />
           campus.
         </span>
         {/* line 2 sits in front of the phone; difference blend keeps it legible over the device */}
         <span
           className="display rm-static relative z-20 block will-change-transform text-[22vw] text-ivory mix-blend-difference lg:absolute lg:left-[16vw] lg:top-[calc(4vh+12.6vw*0.86+1.5rem)] lg:text-[clamp(5rem,12.6vw,15.5rem)]"
-          style={drift("0px", "14vw")}
+          style={recede(10)}
         >
           <span className="serif-accent">in</span> one <br className="lg:hidden" />
           place.
         </span>
       </h1>
 
-      {/* ── Phone: arrives with depth, tilts away on exit ── */}
+      {/* ── Phone: advances toward the viewer as the page scrolls ── */}
       <div
         className="rm-static relative z-10 mx-auto -mt-[10vw] w-[min(62vw,300px)] translate-x-[12%] will-change-transform lg:absolute lg:left-[59vw] lg:top-[11vh] lg:mt-0 lg:w-[clamp(250px,21vw,360px)] lg:translate-x-0"
-        style={phoneExit}
+        data-advance
+        style={phoneAdvance}
       >
         <div data-tilt data-cursor="media">
         <div className="phone-in" style={{ ["--d" as string]: "140ms" }}>
@@ -105,7 +116,7 @@ export function Hero() {
       </div>
 
       {/* ── Photographs: staggered wipes from different edges, each on its own depth plane ── */}
-      <div className="rm-static absolute right-[3vw] top-[19vh] z-0 hidden w-[10.5vw] will-change-transform lg:block" style={drift("170px")}>
+      <div className="rm-static absolute right-[3vw] top-[19vh] z-0 hidden w-[10.5vw] will-change-transform lg:block" style={recede(2)}>
         <div data-hover-media data-sheen className="relative overflow-hidden rounded-[4px]">
         <CinematicPhoto
           img={IMG.concreteFacade}
@@ -124,7 +135,7 @@ export function Hero() {
           Spaces you walk through daily.
         </p>
       </div>
-      <div className="rm-static absolute bottom-[6vh] right-[2.5vw] z-0 hidden w-[17vw] will-change-transform lg:block" style={drift("-230px")}>
+      <div className="rm-static absolute bottom-[6vh] right-[2.5vw] z-0 hidden w-[17vw] will-change-transform lg:block" style={recede(14)}>
         <div data-hover-media data-sheen className="relative overflow-hidden rounded-[4px]">
         <CinematicPhoto
           img={IMG.deskSun}
@@ -140,7 +151,7 @@ export function Hero() {
         />
         </div>
       </div>
-      <div className="rm-static absolute bottom-[5vh] left-[31vw] z-0 hidden w-[12.5vw] will-change-transform lg:block" style={drift("-80px")}>
+      <div className="rm-static absolute bottom-[5vh] left-[31vw] z-0 hidden w-[12.5vw] will-change-transform lg:block" style={recede(9)}>
         <div data-hover-media data-sheen className="relative overflow-hidden rounded-[4px]">
         <CinematicPhoto
           img={IMG.libraryAisle}

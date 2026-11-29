@@ -349,6 +349,18 @@
   transform: translate3d(9%, 0, 0) scale(1.16);
 }
 
+/* Hero: the phone advances toward the viewer as the page scrolls. The element
+   also carries .rm-static, whose reduced-motion rule cancels `transform` — that
+   rule has to out-specify this one, hence the media query below. */
+[data-advance] {
+  transform-origin: 50% 62%;
+}
+@media (min-width: 1024px) {
+  [data-advance] {
+    transform-origin: 50% 55%;
+  }
+}
+
 /* Carousel shots slide in from their own edge, the way the Community tiles do.
    --d is the shot's signed distance from the live position (0 = on screen).
    With --dir = 1 (scrolling forward) an upcoming shot waits fully off the right

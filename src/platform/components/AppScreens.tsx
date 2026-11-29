@@ -269,7 +269,7 @@ const COMMUNITY_SHOTS: Array<{ key: CommunityStep["key"]; name: ShotName; alt: s
   {
     key: "communities",
     name: "communities",
-    alt: "Campus+ communities screen, with filters for communities and study groups, a search field, and the created communities listed below.",
+    alt: "Campus+ communities screen, with filters for communities and study groups, a search field, and an empty state inviting the student to create the first community.",
   },
   {
     key: "discussions",

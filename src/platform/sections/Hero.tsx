@@ -197,7 +197,7 @@ export function Hero() {
               <Icon name="arrowDown" size={15} />
             </span>
           </a>
-          <a href={ROUTES.login} data-magnet="34" className="pressable rounded-full border border-ink/20 px-5 py-3 text-sm font-medium hover:border-ink">
+          <a href={ROUTES.login} target="_blank" rel="noopener noreferrer" data-magnet="34" className="pressable rounded-full border border-ink/20 px-5 py-3 text-sm font-medium hover:border-ink">
             Get started
           </a>
         </div>

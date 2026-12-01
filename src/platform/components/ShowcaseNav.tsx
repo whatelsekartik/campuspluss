@@ -184,7 +184,7 @@ export function ShowcaseNav() {
 
           <div className="ml-auto flex items-center gap-2 whitespace-nowrap lg:ml-0">
             <a
-              href={ROUTES.login}
+              href={ROUTES.login} target="_blank" rel="noopener noreferrer"
               data-magnet="26"
               className={cn(
                 "pressable hidden rounded-full px-4 py-2 text-[13px] font-medium transition-colors sm:inline-flex",
@@ -241,8 +241,8 @@ export function ShowcaseNav() {
             ))}
           </ol>
           <div className="mt-10 flex flex-wrap items-center gap-3">
-            <a href={ROUTES.login} className="rounded-full bg-ink px-5 py-3 text-sm font-medium text-ivory">Sign in</a>
-            <a href={ROUTES.timetable} className="rounded-full border border-ink/20 px-5 py-3 text-sm font-medium">Public timetable</a>
+            <a href={ROUTES.login} target="_blank" rel="noopener noreferrer" className="rounded-full bg-ink px-5 py-3 text-sm font-medium text-ivory">Sign in</a>
+            <a href={ROUTES.timetable} target="_blank" rel="noopener noreferrer" className="rounded-full border border-ink/20 px-5 py-3 text-sm font-medium">Public timetable</a>
             <p className="caption ml-auto max-w-xs text-stone">Campus+ is independent and is not an official PCCOE service.</p>
           </div>
         </div>

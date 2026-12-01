@@ -56,11 +56,11 @@ export function Academic() {
               </ul>
             </div>
             <a
-              href={ROUTES.timetable}
+              href={ROUTES.timetable} target="_blank" rel="noopener noreferrer"
               className="group mt-10 inline-flex items-center gap-3 border-b border-ink pb-1 text-sm font-medium"
               data-reveal
             >
-              Open the public timetable
+              Open public FY timetable
               <Icon name="arrowRight" size={16} className="transition-transform duration-500 group-hover:translate-x-1" />
             </a>
           </div>

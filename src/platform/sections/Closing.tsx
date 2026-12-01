@@ -96,16 +96,16 @@ export function Closing() {
             needed.
           </p>
           <div className="flex flex-wrap gap-3" data-reveal style={{ ["--rd" as string]: "100ms" }}>
-            <a href={ROUTES.app} data-magnet="44" className="pressable group inline-flex items-center gap-3 rounded-full bg-ink py-2 pl-6 pr-2 text-sm font-medium text-ivory">
+            <a href={ROUTES.app} target="_blank" rel="noopener noreferrer" data-magnet="44" className="pressable group inline-flex items-center gap-3 rounded-full bg-ink py-2 pl-6 pr-2 text-sm font-medium text-ivory">
               Open Campus+
               <span className="grid size-9 place-items-center rounded-full bg-ivory text-ink transition-transform duration-500 group-hover:rotate-45">
                 <Icon name="arrowUpRight" size={16} />
               </span>
             </a>
-            <a href={ROUTES.login} data-magnet="30" className="pressable rounded-full border border-ink/20 px-6 py-3.5 text-sm font-medium hover:border-ink">
+            <a href={ROUTES.login} target="_blank" rel="noopener noreferrer" data-magnet="30" className="pressable rounded-full border border-ink/20 px-6 py-3.5 text-sm font-medium hover:border-ink">
               Sign in
             </a>
-            <a href={ROUTES.timetable} className="ink-link rounded-full px-4 py-3.5 text-sm font-medium underline decoration-ink/30 underline-offset-4 hover:decoration-ink">
+            <a href={ROUTES.timetable} target="_blank" rel="noopener noreferrer" className="ink-link rounded-full px-4 py-3.5 text-sm font-medium underline decoration-ink/30 underline-offset-4 hover:decoration-ink">
               Public timetable
             </a>
           </div>
@@ -154,16 +154,18 @@ export function Closing() {
             <nav aria-label="Campus+" className="lg:col-span-2">
               <p className="eyebrow text-ivory/40">Campus+</p>
               <ul className="mt-4 space-y-2 text-[15px]">
-                <li><a href={ROUTES.app} className="text-ivory/80 hover:text-ivory">Open Campus+</a></li>
-                <li><a href={ROUTES.login} className="text-ivory/80 hover:text-ivory">Sign in</a></li>
-                <li><a href={ROUTES.timetable} className="text-ivory/80 hover:text-ivory">Public timetable</a></li>
+                <li><a href={ROUTES.app} target="_blank" rel="noopener noreferrer" className="text-ivory/80 hover:text-ivory">Open Campus+</a></li>
+                <li><a href={ROUTES.login} target="_blank" rel="noopener noreferrer" className="text-ivory/80 hover:text-ivory">Sign in</a></li>
+                <li><a href={ROUTES.timetable} target="_blank" rel="noopener noreferrer" className="text-ivory/80 hover:text-ivory">Public timetable</a></li>
               </ul>
             </nav>
+            {/* The three legal links are kept but no longer carry a "Legal"
+                heading — the section label is gone, not the destinations. The
+                aria-label stays so the list still has an accessible name. */}
             <nav aria-label="Legal" className="lg:col-span-2">
-              <p className="eyebrow text-ivory/40">Legal</p>
               <ul className="mt-4 space-y-2 text-[15px]">
-                <li><a href="/privacy" className="text-ivory/80 hover:text-ivory">Privacy</a></li>
-                <li><a href="/terms" className="text-ivory/80 hover:text-ivory">Terms</a></li>
+                <li><a href={ROUTES.privacy} target="_blank" rel="noopener noreferrer" className="text-ivory/80 hover:text-ivory">Privacy</a></li>
+                <li><a href={ROUTES.terms} target="_blank" rel="noopener noreferrer" className="text-ivory/80 hover:text-ivory">Terms</a></li>
                 <li><a href="#independence" className="text-ivory/80 hover:text-ivory">Independence notice</a></li>
               </ul>
             </nav>

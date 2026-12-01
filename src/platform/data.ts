@@ -85,12 +85,24 @@ export const SECTION_TO_NAV: Record<string, string> = {
 };
 
 /* ───────────────────────── Routes in the Campus+ app ───────────────────────── */
+/**
+ * Absolute, because the showcase is not hosted beside the app: a relative
+ * "/login" from here lands on this site's own 404 rather than the app's.
+ * `platform` stays relative — it is this page's own canonical URL.
+ */
+const APP_ORIGIN = "https://pccoe.in";
+
 export const ROUTES = {
-  app: "/",
-  login: "/login",
-  home: "/home",
-  timetable: "/timetable",
+  app: `${APP_ORIGIN}/`,
+  login: `${APP_ORIGIN}/login`,
+  home: `${APP_ORIGIN}/home`,
+  /** the public, no-account timetable for the student's division */
+  timetable: `${APP_ORIGIN}/timetable`,
   platform: "/platform",
+  privacy: `${APP_ORIGIN}/privacy`,
+  terms: `${APP_ORIGIN}/terms`,
+  /** the independence notice lives on the showcase itself */
+  independence: "#independence",
 };
 
 /* ───────────────────────── Timetable (DEMONSTRATION DATA) ───────────────────────── */

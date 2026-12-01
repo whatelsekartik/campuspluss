@@ -170,8 +170,8 @@ export function TimetablePreview({ onDivision }: { onDivision?: (label: string) 
 
       <div className="flex flex-wrap items-center justify-between gap-2 border-t border-app-line px-4 py-3 text-[11px] text-app-mute sm:px-5">
         <span>Preview · demonstration data</span>
-        <a href={ROUTES.timetable} className="inline-flex items-center gap-1.5 font-medium text-app-accent hover:underline">
-          Open the public timetable <Icon name="arrowUpRight" size={13} />
+        <a href={ROUTES.timetable} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 font-medium text-app-accent hover:underline">
+          Open public FY timetable <Icon name="arrowUpRight" size={13} />
         </a>
       </div>
     </div>

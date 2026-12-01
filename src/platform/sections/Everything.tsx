@@ -29,7 +29,7 @@ const sceneVars = {
 
 const STEPS = [
   ["01", "Sign in", "Open Campus+ and sign in."],
-  ["02", "Set your division", "Your timetable follows the division you pick."],
+  ["02", "Make your profile", "Make Campus+ yours."],
   ["03", "Everything else", "Clubs, events, the marketplace and more are one tap away."],
 ];
 
